@@ -104,4 +104,41 @@ Technology stack (beautify pls):
 - 
 
 #### 2.4.5. Denial of Service
+
+- Actor attempts to overload the webserver by sending too many requests.
+- User attempts to upload an oversized CAFF file to block other uploads or put strain on the server.
+
 #### 2.4.6. Elevation of Privilege
+
+- User attempts to gain administrator privileges by hijacking an administrator's session cookie.
+- User attempts to become an administrator by modifying the user database (using an injection vulnerability).
+
+### 2.5. Security mechanisms
+
+- TODO
+
+### 2.6. Component diagram of the server backend
+
+### 2.7. Sequence diagrams (<- give this a better name)
+
+Note: Use the same components as on the component diagram!!!
+
+#### 2.7.1. Login
+
+#### 2.7.2. Register
+
+#### 2.7.3. Upload CAFF
+
+#### 2.7.4. Download CAFF
+
+#### 2.7.5. Search CAFF
+
+#### 2.7.6. Comment on uploaded CAFF
+
+#### 2.7.7. Modify password (own and another user's)
+
+#### 2.7.8. Delete user
+
+#### 2.7.9. Delete uploaded CAFF files
+
+#### 2.7.10. Delete comments on uploaded CAFF files
