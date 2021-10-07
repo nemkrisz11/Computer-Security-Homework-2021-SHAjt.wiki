@@ -73,6 +73,8 @@ Technology stack (beautify pls):
 
 ### 2.3. Assets and data flow
 
+![](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/dataFlow_diag.png)
+
 ### 2.4. Threat and vulnerability analysis
 
 #### 2.4.1. Spoofing
