@@ -37,28 +37,28 @@ Technology stack (beautify pls):
 
 ### 2.2. Security requirements
 
-#### 2.2.1 Confidentiality
+#### 2.2.1. Confidentiality
 
 - The server must not store user passwords in plaintext, only as salted hashes.
 - The client and the server must communicate over a secure protocol (HTTPS).
 - Only administrators can see the list of registered users.
 
-#### 2.2.2 Integrity
+#### 2.2.2. Integrity
 
 - Users can only modify their own passwords.
 - Administrators can modify the password of any user.
 - Only administrators can delete uploaded CAFF files.
 - Only administrators can delete comments on uploaded CAFF files.
 
-#### 2.2.3 Availability
+#### 2.2.3. Availability
 
-#### 2.2.4 Authentication
+#### 2.2.4. Authentication
 
 - Users can only interact with the application after logging in.
 - Users can register using a unique username and a chosen password (min length 8).
 - It is not possible to register an administrator account using the application interface.
 
-#### 2.2.5 Authorization
+#### 2.2.5. Authorization
 
 - Without logging in, the application only shows the login screen.
 - Only administrators can:
@@ -67,6 +67,32 @@ Technology stack (beautify pls):
   - Delete uploaded CAFF files
   - Delete comments on uploaded CAFF files
 
-#### 2.2.6 Auditing
+#### 2.2.6. Auditing
 
 - The server logs all user interactions
+
+### 2.3. Assets and data flow
+
+### 2.4. Threat and vulnerability analysis
+
+#### 2.4.1. Spoofing
+
+- Non-administrator attempts to perform an action that requires administrator privileges:
+  - Attempts to delete a user
+  - Attempts to modify another user's password
+  - Attempts to delete an uploaded CAFF file
+  - Attempts to delete a comment
+- Non-registered actor attempts to use user-level features (upload CAFF, comment, etc.)
+
+#### 2.4.2. Tampering
+
+- User or non-registered actor attempts to modify the database in an unsupported way (e.g. modify CAFF data)
+- User attempts to execute a command on the server (OS command or database query) using an input source:
+  - Username / password on register or login screen
+  - Username / creator / creation timestamp on CAFF browser view
+  - CAFF file contents
+
+#### 2.4.3. Repudiation
+#### 2.4.4. Information disclosure
+#### 2.4.5. Denial of Service
+#### 2.4.6. Elevation of Privilege
