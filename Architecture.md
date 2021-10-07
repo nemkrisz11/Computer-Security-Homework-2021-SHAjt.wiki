@@ -83,16 +83,25 @@ Technology stack (beautify pls):
   - Attempts to delete an uploaded CAFF file
   - Attempts to delete a comment
 - Non-registered actor attempts to use user-level features (upload CAFF, comment, etc.)
+- User attempts to post comment / upload CAFF in a way that the displayed user information will be incorrect.
 
 #### 2.4.2. Tampering
 
 - User or non-registered actor attempts to modify the database in an unsupported way (e.g. modify CAFF data)
-- User attempts to execute a command on the server (OS command or database query) using an input source:
+- User attempts to execute a command on the server (OS command, database query, etc.) using an input source:
   - Username / password on register or login screen
   - Username / creator / creation timestamp on CAFF browser view
   - CAFF file contents
 
 #### 2.4.3. Repudiation
+
+- Actor attempts to perform an action in a way that it will not be logged by the server.
+- Actor attempts to modify logs on the server.
+- User attempts to post comment / upload CAFF in a way that the logged user information will be incorrect.
+
 #### 2.4.4. Information disclosure
+
+- 
+
 #### 2.4.5. Denial of Service
 #### 2.4.6. Elevation of Privilege
