@@ -47,12 +47,26 @@ Technology stack (beautify pls):
 
 - Users can only modify their own passwords.
 - Administrators can modify the password of any user.
-- 
+- Only administrators can delete uploaded CAFF files.
+- Only administrators can delete comments on uploaded CAFF files.
 
 #### 2.2.3 Availability
 
 #### 2.2.4 Authentication
 
+- Users can only interact with the application after logging in.
+- Users can register using a unique username and a chosen password (min length 8).
+- It is not possible to register an administrator account using the application interface.
+
 #### 2.2.5 Authorization
 
+- Without logging in, the application only shows the login screen.
+- Only administrators can:
+  - Modify another user's password
+  - Delete a user
+  - Delete uploaded CAFF files
+  - Delete comments on uploaded CAFF files
+
 #### 2.2.6 Auditing
+
+- The server logs all user interactions
