@@ -16,7 +16,8 @@ Technology stack (beautify pls):
 - Users must be able to login using their registered username and password
 - There must exist an administrator user, with the following capabilities:
   - Delete uploaded CAFF files
-  - Can delete and modify user data (account password)
+  - Delete comments on uploaded CAFF files
+  - Can delete and modify user account password (this includes other administrators)
 - After logging in, users must be able to upload CAFF files
 - After logging in, users must be able to download CAFF files
 - After logging in, users must be able to search between CAFF files using:
@@ -32,6 +33,26 @@ Technology stack (beautify pls):
 - The server must be able to provide a preview of CAFF files for the client
 - The server and the client must be able to communicate using the HTTP(S) protocol
 
+![](https://raw.githubusercontent.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/main/Documentation/Use-case.png)
 
+### 2.2. Security requirements
 
-### 2.2. Functional requirements
+#### 2.2.1 Confidentiality
+
+- The server must not store user passwords in plaintext, only as salted hashes.
+- The client and the server must communicate over a secure protocol (HTTPS).
+- Only administrators can see the list of registered users.
+
+#### 2.2.2 Integrity
+
+- Users can only modify their own passwords.
+- Administrators can modify the password of any user.
+- 
+
+#### 2.2.3 Availability
+
+#### 2.2.4 Authentication
+
+#### 2.2.5 Authorization
+
+#### 2.2.6 Auditing
