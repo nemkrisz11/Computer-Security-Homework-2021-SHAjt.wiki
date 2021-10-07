@@ -1,5 +1,13 @@
 ## 1. Introduction
 
+Technology stack (beautify pls):
+- Client:
+  - Android app written in Kotlin
+- Server:
+  - C/C++ CAFF parser
+  - Python (Flask) backend
+  - MongoDB database
+
 ## 2. Requirements
 
 ### 2.1. Functional requirements
@@ -18,7 +26,12 @@
   - CAFF file uploader name
   - CAFF file name, given on upload
 - After logging in, users must be able to write comments to uploaded CAFF files
+- After logging in, users must be able to modify their own password
 - The server must store the uploaded CAFF files (and the related user information)
 - The server must be able to parse the uploaded CAFF files
 - The server must be able to provide a preview of CAFF files for the client
 - The server and the client must be able to communicate using the HTTP(S) protocol
+
+
+
+### 2.2. Functional requirements
