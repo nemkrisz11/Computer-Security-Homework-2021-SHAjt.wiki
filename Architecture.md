@@ -1,4 +1,4 @@
-## 1. Introduction
+# 1. Introduction
 
 Technology stack (beautify pls):
 - Client:
@@ -8,9 +8,9 @@ Technology stack (beautify pls):
   - Python (Flask) backend
   - MongoDB database
 
-## 2. Requirements
+# 2. Requirements
 
-### 2.1. Functional requirements
+## 2.1. Functional requirements
 
 - Users must be able to register an account, using a username and a password
 - Users must be able to login using their registered username and password
@@ -37,9 +37,9 @@ Technology stack (beautify pls):
 
 ![](https://raw.githubusercontent.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/main/Documentation/Use-case.png)
 
-### 2.2. Security requirements
+## 2.2. Security requirements
 
-#### 2.2.1. Confidentiality
+### 2.2.1. Confidentiality
 
 - The server must not store user passwords in plaintext, only as salted hashes.
 - The password hashes must never be displayed to the users or the administrators.
@@ -47,7 +47,7 @@ Technology stack (beautify pls):
 - Only administrators can see the list of registered users.
 - The client and the server must communicate over a secure protocol (HTTPS).
 
-#### 2.2.2. Integrity
+### 2.2.2. Integrity
 
 - Users can only modify their own passwords.
 - Only administrators can modify the password of any user.
@@ -55,15 +55,15 @@ Technology stack (beautify pls):
 - Only administrators can delete uploaded CAFF files.
 - Only administrators can delete comments on uploaded CAFF files.
 
-#### 2.2.3. Availability
+### 2.2.3. Availability
 
-#### 2.2.4. Authentication
+### 2.2.4. Authentication
 
 - Users can only interact with the application after logging in.
 - Users can register using a unique username and a chosen password (min length 8).
 - It is not possible to register an administrator account using the application interface.
 
-#### 2.2.5. Authorization
+### 2.2.5. Authorization
 
 - Without logging in, the application only shows the login screen.
 - Only administrators can:
@@ -72,22 +72,22 @@ Technology stack (beautify pls):
   - Delete uploaded CAFF files
   - Delete comments on uploaded CAFF files
 
-#### 2.2.6. Auditing
+### 2.2.6. Auditing
 
 - The must log all user interactions
 
-### 2.3. Assets and data flow
+## 2.3. Assets and data flow
 
 ![](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Data-flow.png)
 
-### 2.4. Threat and vulnerability analysis
+## 2.4. Threat and vulnerability analysis
 
 In the following, the role "actor" signifies any of the following 3 roles:
   - Non-registered actor
   - User
   - Administrator (User with additional privileges)
   
-#### 2.4.1. Spoofing
+### 2.4.1. Spoofing
 
 - Non-administrator attempts to perform an action that requires administrator privileges:
   - Attempts to delete a user
@@ -97,7 +97,7 @@ In the following, the role "actor" signifies any of the following 3 roles:
 - Non-registered actor attempts to use user-level features (upload CAFF, comment, etc.)
 - User attempts to post comment / upload CAFF in a way that the displayed user information will be incorrect.
 
-#### 2.4.2. Tampering
+### 2.4.2. Tampering
 
 - Actor attempts to modify the database in an unsupported way (f.e., by using an injection vulnerability).
 - Administrator or user attempts to execute a command on the server (OS command, database query, etc.) using an input source:
@@ -105,29 +105,29 @@ In the following, the role "actor" signifies any of the following 3 roles:
   - Username / creator / creation timestamp on CAFF browser view
   - CAFF file contents
 
-#### 2.4.3. Repudiation
+### 2.4.3. Repudiation
 
 - Actor attempts to circumvent the conditions for logging a performed action (f.e., by crafting the right HTTP(S) packets).
 - Actor attempts to modify the server logs (f.e., by using an injection vulnerability).
 - User attempts to post comment / upload CAFF in a way that the logged user information will be incorrect (f.e., by crafting the right HTTP(S) packets).
 
-#### 2.4.4. Information disclosure
+### 2.4.4. Information disclosure
 
 - Actor attempts to read data directly from the database (f.e., by using an injection vulnerability).
 - Actor attempts to intercept the communication between the webserver and a user or administrator.
 
-#### 2.4.5. Denial of Service
+### 2.4.5. Denial of Service
 
 - Actor attempts to overload the webserver by sending too many requests (f.e, login requests).
 - User attempts to upload a malformed / oversized / too many CAFF file(s) to block other uploads or put strain on the server.
 - Non-registered actor attempts to block access to a database by inserting data into the database that blocks the data handler from further read actions.
 
-#### 2.4.6. Elevation of Privilege
+### 2.4.6. Elevation of Privilege
 
 - User attempts to gain administrator privileges by hijacking an administrator's session.
 - User attempts to become an administrator by modifying the user database (f.e., by using an injection vulnerability).
 
-### 2.5. Security mechanisms
+## 2.5. Security mechanisms
 
 - Authentication is done through a username and a password.
 - Passwords provided during registration are hashed and salted using Argon2, then stored in the User database.
@@ -154,28 +154,28 @@ In the following, the role "actor" signifies any of the following 3 roles:
   - For logins: block IP / rate limit requests per IP / lockout after X attempts
   - User uploads too many CAFFs: rate limit requests per IP / are they valid or failed?
 
-### 2.6. Component diagram of the server backend
+## 2.6. Component diagram of the server backend
 
-### 2.7. Sequence diagrams (<- give this a better name)
+## 2.7. Sequence diagrams (<- give this a better name)
 
 Note: Use the same components as on the component diagram!!!
 
-#### 2.7.1. Login
+### 2.7.1. Login
 
-#### 2.7.2. Register
+### 2.7.2. Register
 
-#### 2.7.3. Upload CAFF
+### 2.7.3. Upload CAFF
 
-#### 2.7.4. Download CAFF
+### 2.7.4. Download CAFF
 
-#### 2.7.5. Search CAFF
+### 2.7.5. Search CAFF
 
-#### 2.7.6. Comment on uploaded CAFF
+### 2.7.6. Comment on uploaded CAFF
 
-#### 2.7.7. Modify password (own and another user's)
+### 2.7.7. Modify password (own and another user's)
 
-#### 2.7.8. Delete user
+### 2.7.8. Delete user
 
-#### 2.7.9. Delete uploaded CAFF files
+### 2.7.9. Delete uploaded CAFF files
 
-#### 2.7.10. Delete comments on uploaded CAFF files
+### 2.7.10. Delete comments on uploaded CAFF files
