@@ -42,7 +42,8 @@ Technology stack (beautify pls):
 #### 2.2.1. Confidentiality
 
 - The server must not store user passwords in plaintext, only as salted hashes.
-- The password hashes must never be displayed to the users (including administrators).
+- The password hashes must never be displayed to the users or the administrators.
+- Users can only see the preview and search parameters (e.g. upload date) of the uploaded CAFF files and the comments on the uploaded CAFF files.
 - Only administrators can see the list of registered users.
 - The client and the server must communicate over a secure protocol (HTTPS).
 
