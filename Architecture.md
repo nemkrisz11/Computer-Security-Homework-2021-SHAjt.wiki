@@ -49,7 +49,8 @@ Technology stack (beautify pls):
 #### 2.2.2. Integrity
 
 - Users can only modify their own passwords.
-- Administrators can modify the password of any user.
+- Only administrators can modify the password of any user.
+- Only administrators can delete users.
 - Only administrators can delete uploaded CAFF files.
 - Only administrators can delete comments on uploaded CAFF files.
 
@@ -72,7 +73,7 @@ Technology stack (beautify pls):
 
 #### 2.2.6. Auditing
 
-- The server logs all user interactions
+- The must log all user interactions
 
 ### 2.3. Assets and data flow
 
@@ -80,6 +81,11 @@ Technology stack (beautify pls):
 
 ### 2.4. Threat and vulnerability analysis
 
+In the following, the role "actor" signifies any of the following 3 roles:
+  - Non-registered actor
+  - User
+  - Administrator (User with additional privileges)
+  
 #### 2.4.1. Spoofing
 
 - Non-administrator attempts to perform an action that requires administrator privileges:
@@ -92,31 +98,33 @@ Technology stack (beautify pls):
 
 #### 2.4.2. Tampering
 
-- User or non-registered actor attempts to modify the database in an unsupported way (e.g. modify CAFF data)
-- User attempts to execute a command on the server (OS command, database query, etc.) using an input source:
+- Actor attempts to modify the database in an unsupported way (f.e., by using an injection vulnerability).
+- Administrator or user attempts to execute a command on the server (OS command, database query, etc.) using an input source:
   - Username / password on register or login screen
   - Username / creator / creation timestamp on CAFF browser view
   - CAFF file contents
 
 #### 2.4.3. Repudiation
 
-- Actor attempts to perform an action in a way that it will not be logged by the server.
-- Actor attempts to modify logs on the server.
-- User attempts to post comment / upload CAFF in a way that the logged user information will be incorrect.
+- Actor attempts to circumvent the conditions for logging a performed action (f.e., by crafting the right HTTP(S) packets).
+- Actor attempts to modify the server logs (f.e., by using an injection vulnerability).
+- User attempts to post comment / upload CAFF in a way that the logged user information will be incorrect (f.e., by crafting the right HTTP(S) packets).
 
 #### 2.4.4. Information disclosure
 
-- 
+- Actor attempts to read data directly from the database (f.e., by using an injection vulnerability).
+- Actor attempts to intercept the communication between the webserver and a user or administrator.
 
 #### 2.4.5. Denial of Service
 
-- Actor attempts to overload the webserver by sending too many requests.
-- User attempts to upload an oversized CAFF file to block other uploads or put strain on the server.
+- Actor attempts to overload the webserver by sending too many requests (f.e, login requests).
+- User attempts to upload a malformed or oversized CAFF file to block other uploads or put strain on the server.
+- Non-registered actor attempts to block access to a database by inserting data into the database that blocks the data handler from further read actions.
 
 #### 2.4.6. Elevation of Privilege
 
-- User attempts to gain administrator privileges by hijacking an administrator's session cookie.
-- User attempts to become an administrator by modifying the user database (using an injection vulnerability).
+- User attempts to gain administrator privileges by hijacking an administrator's session.
+- User attempts to become an administrator by modifying the user database (f.e., by using an injection vulnerability).
 
 ### 2.5. Security mechanisms
 
