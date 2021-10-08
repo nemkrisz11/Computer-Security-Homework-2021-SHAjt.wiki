@@ -129,7 +129,12 @@ In the following, the role "actor" signifies any of the following 3 roles:
 
 ### 2.5. Security mechanisms
 
-- TODO
+- Authentication is done through username and password.
+- Passwords provided during registration are stored in the User database, after being hashed and salted using Argon2. 
+- Usernames provided during registration are stored in the User database, in plaintext format.
+
+- Administrator specific features are not available for regular users.
+- The Access control component supervises administrator specific features.
 
 ### 2.6. Component diagram of the server backend
 
