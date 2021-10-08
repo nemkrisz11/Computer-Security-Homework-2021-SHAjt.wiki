@@ -119,7 +119,7 @@ In the following, the role "actor" signifies any of the following 3 roles:
 #### 2.4.5. Denial of Service
 
 - Actor attempts to overload the webserver by sending too many requests (f.e, login requests).
-- User attempts to upload a malformed or oversized CAFF file to block other uploads or put strain on the server.
+- User attempts to upload a malformed / oversized / too many CAFF file(s) to block other uploads or put strain on the server.
 - Non-registered actor attempts to block access to a database by inserting data into the database that blocks the data handler from further read actions.
 
 #### 2.4.6. Elevation of Privilege
@@ -129,12 +129,30 @@ In the following, the role "actor" signifies any of the following 3 roles:
 
 ### 2.5. Security mechanisms
 
-- Authentication is done through username and password.
-- Passwords provided during registration are stored in the User database, after being hashed and salted using Argon2. 
-- Usernames provided during registration are stored in the User database, in plaintext format.
+- Authentication is done through a username and a password.
+- Passwords provided during registration are hashed and salted using Argon2, then stored in the User database.
+- Usernames provided during registration are stored in the User database in plaintext format.
 
 - Administrator specific features are not available for regular users.
 - The Access control component supervises administrator specific features.
+
+- The Log Data handler creates an entry inside the Log database any time one of the following actions are performed (TODO: ensure logs are right?):
+  - A new user is registered
+  - A user is deleted
+  - A successful login is performed
+  - A password is modified
+  - A CAFF file is (TODO: downloaded?) / uploaded / parsed / stored in the database / deleted
+  - A comment is posted / deleted
+
+- Input sanitization is performed in the data handler components before any interaction with the database.
+
+- The CAFF file parser rejects CAFF files that are too large or malformed.
+
+- Client-Server communication is done through the HTTPS protocol, which includes encryption for all data sent through the communication channel, and the secure flag is set for all cookies (TODO: discuss).
+
+- TODO: rate limiting (login/upload/etc.)
+  - For logins: block IP / rate limit requests per IP / lockout after X attempts
+  - User uploads too many CAFFs: rate limit requests per IP / are they valid or failed?
 
 ### 2.6. Component diagram of the server backend
 
