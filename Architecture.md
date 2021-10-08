@@ -14,18 +14,20 @@ Technology stack (beautify pls):
 
 - Users must be able to register an account, using a username and a password
 - Users must be able to login using their registered username and password
-- There must exist an administrator user, with the following capabilities:
+- There must exist an administrator user, with the following additional capabilities:
   - Delete uploaded CAFF files
   - Delete comments on uploaded CAFF files
   - Can delete and modify user account password (this includes other administrators)
-- After logging in, users must be able to upload CAFF files
-- After logging in, users must be able to download CAFF files
+- There may be more than one administrator user
+- After logging in, users must be able to browse CAFF files
 - After logging in, users must be able to search between CAFF files using:
   - CAFF file creation date
   - CAFF file creator name
   - CAFF file upload date
   - CAFF file uploader name
   - CAFF file name, given on upload
+- After logging in, users must be able to upload CAFF files
+- After logging in, users must be able to download CAFF files
 - After logging in, users must be able to write comments to uploaded CAFF files
 - After logging in, users must be able to modify their own password
 - The server must store the uploaded CAFF files (and the related user information)
@@ -40,8 +42,9 @@ Technology stack (beautify pls):
 #### 2.2.1. Confidentiality
 
 - The server must not store user passwords in plaintext, only as salted hashes.
-- The client and the server must communicate over a secure protocol (HTTPS).
+- The password hashes must never be displayed to the users (including administrators).
 - Only administrators can see the list of registered users.
+- The client and the server must communicate over a secure protocol (HTTPS).
 
 #### 2.2.2. Integrity
 
