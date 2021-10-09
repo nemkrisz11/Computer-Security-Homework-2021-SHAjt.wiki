@@ -126,6 +126,7 @@ In the following, the role "actor" signifies any of the following 3 roles:
 
 - User attempts to gain administrator privileges by hijacking an administrator's session.
 - User attempts to become an administrator by modifying the user database (f.e., by using an injection vulnerability).
+- User attempts to achieve arbitrary code execution or shell access on the server by exploiting a memory corruption vulnerability in some component of the system (like the CAFF parser, which is written in C/C++, a no-memory-safe language).
 
 ## 2.5. Security mechanisms
 
@@ -149,6 +150,9 @@ In the following, the role "actor" signifies any of the following 3 roles:
 - The CAFF file parser rejects CAFF files that are too large or malformed.
 
 - Client-Server communication is done through the HTTPS protocol, which includes encryption for all data sent through the communication channel, and the secure flag is set for all cookies (TODO: discuss).
+
+- The non-memory-safe components of the system should be thoroughly reviewed and tested using static and dynamic methods.
+- A coding conventions should be enforced for all languages used. This is especially important for any non-memory-safe languages used.
 
 - TODO: rate limiting (login/upload/etc.)
   - For logins: block IP / rate limit requests per IP / lockout after X attempts
