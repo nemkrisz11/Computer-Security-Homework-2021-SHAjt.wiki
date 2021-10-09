@@ -160,6 +160,8 @@ In the following, the role "actor" signifies any of the following 3 roles:
 
 ## 2.6. Component diagram of the server backend
 
+![](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Component-Diagram.png)
+
 ## 2.7. Sequence diagrams (<- give this a better name)
 
 Note: Use the same components as on the component diagram!!!
