@@ -137,26 +137,31 @@ In the following, the role "actor" signifies any of the following 3 roles:
 - Administrator specific features are not available for regular users.
 - The Access control component supervises administrator specific features.
 
-- The Log Data handler creates an entry inside the Log database any time one of the following actions are performed (TODO: ensure logs are right?):
+- The Log Data handler creates an entry inside the Log database any time one of the following events occures:
   - A new user is registered
+  - A login attempt is made (successful or failed)
   - A user is deleted
-  - A successful login is performed
   - A password is modified
-  - A CAFF file is (TODO: downloaded?) / uploaded / parsed / stored in the database / deleted
+  - A CAFF file is downloaded / uploaded / parsed / stored in the database / deleted
   - A comment is posted / deleted
+  - An error or exception is thrown in any component of the system
 
 - Input sanitization is performed in the data handler components before any interaction with the database.
 
 - The CAFF file parser rejects CAFF files that are too large or malformed.
 
-- Client-Server communication is done through the HTTPS protocol, which includes encryption for all data sent through the communication channel, and the secure flag is set for all cookies (TODO: discuss).
+- Client-Server communication is done through the HTTPS protocol, which includes encryption for all data sent through the communication channel, and the secure flag is set for all cookies.
 
 - The non-memory-safe components of the system should be thoroughly reviewed and tested using static and dynamic methods.
 - A coding conventions should be enforced for all languages used. This is especially important for any non-memory-safe languages used.
 
-- TODO: rate limiting (login/upload/etc.)
-  - For logins: block IP / rate limit requests per IP / lockout after X attempts
-  - User uploads too many CAFFs: rate limit requests per IP / are they valid or failed?
+- Rate limiting should be implemented for each remote IP address (user connection):
+  - Register attempts: 10 / h
+  - Login attempts: 30 / m
+  - Modify own password: 5 / d
+  - CAFF search: 1 / s
+  - CAFF downloads, uploads, comments: 10 / m
+  - Administrator-only actions: 30 / m
 
 ## 2.6. Component diagram of the server backend
 
