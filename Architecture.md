@@ -1,8 +1,11 @@
 # 1. Introduction
 
-Technology stack (beautify pls):
+This open-source project contains the client and server components needed to setup and operate a small "webshop" for sharing user-created animation files through the internet, using the HTTP(S) protocol for remote access. The animation files must all use a custom file format (CAFF - CrySyS Animated File Format). The webshop is based on a client-server architecture, where the client is a mobile application created for the Android operating system. The "webshop" has no payment features implemented, but the architecture would support their future implementation.
+
+The technology stack of the project:
 - Client:
   - Android app written in Kotlin
+  - Communicates with the server using HTTPS
 - Server:
   - C/C++ CAFF parser
   - Python (Flask) backend
@@ -10,30 +13,36 @@ Technology stack (beautify pls):
 
 # 2. Requirements
 
+We gathered the functional requirements by listing the most basic, expected features of a webshop which fulfills the task specification.
+Using our functional requirements, and the CIA-AAA models, we also gathered the security requirements for the system.
+
 ## 2.1. Functional requirements
 
-- Users must be able to register an account, using a username and a password
-- Users must be able to login using their registered username and password
+- Users must be able to **register an account**, using a username and a password
+- Users must be able to **login** using their registered username and password
 - There must exist an administrator user, with the following additional capabilities:
-  - Delete uploaded CAFF files
-  - Delete comments on uploaded CAFF files
-  - Can delete and modify user account password (this includes other administrators)
+  - **Delete uploaded CAFF files**
+  - **Delete comments** on uploaded CAFF files
+  - Can **delete users**
+  - Can **modify a user's account password** (this does not include other administrators)
 - There may be more than one administrator user
-- After logging in, users must be able to browse CAFF files
-- After logging in, users must be able to search between CAFF files using:
+- After logging in, users must be able to **browse CAFF files**
+- After logging in, users must be able to **search between CAFF files** using:
   - CAFF file creation date
   - CAFF file creator name
   - CAFF file upload date
   - CAFF file uploader name
   - CAFF file name, given on upload
-- After logging in, users must be able to upload CAFF files
-- After logging in, users must be able to download CAFF files
-- After logging in, users must be able to write comments to uploaded CAFF files
-- After logging in, users must be able to modify their own password
+- After logging in, users must be able to **upload CAFF files**
+- After logging in, users must be able to **download CAFF files**
+- After logging in, users must be able to **write comments** to uploaded CAFF files
+- After logging in, users must be able to **modify their own password**
 - The server must store the uploaded CAFF files (and the related user information)
 - The server must be able to parse the uploaded CAFF files
 - The server must be able to provide a preview of CAFF files for the client
 - The server and the client must be able to communicate using the HTTP(S) protocol
+
+The functional requirements also highlight the use-cases, which are displayed on the following use-case diagram:
 
 ![](https://raw.githubusercontent.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/main/Documentation/Use-case.png)
 
@@ -76,18 +85,18 @@ Technology stack (beautify pls):
 
 - The server must log all user interactions, errors, and database changes
 
-## 2.3. Assets and data flow
+## 3.1. Assets and data flow
 
 ![](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Data-flow.png)
 
-## 2.4. Threat and vulnerability analysis
+## 3.2. Threat and vulnerability analysis
 
 In the following, the role "actor" signifies any of the following 3 roles:
   - Non-registered actor
   - User
   - Administrator (User with additional privileges)
   
-### 2.4.1. Spoofing
+### 3.2.1. Spoofing
 
 - Non-administrator attempts to perform an action that requires administrator privileges:
   - Attempts to delete a user
@@ -97,7 +106,7 @@ In the following, the role "actor" signifies any of the following 3 roles:
 - Non-registered actor attempts to use user-level features (upload CAFF, comment, etc.)
 - User attempts to post comment / upload CAFF in a way that the displayed user information will be incorrect.
 
-### 2.4.2. Tampering
+### 3.2.2. Tampering
 
 - Actor attempts to modify the database in an unsupported way (f.e., by using an injection vulnerability).
 - Administrator or user attempts to execute a command on the server (OS command, database query, etc.) using an input source:
@@ -105,30 +114,30 @@ In the following, the role "actor" signifies any of the following 3 roles:
   - Username / creator / creation timestamp on CAFF browser view
   - CAFF file contents
 
-### 2.4.3. Repudiation
+### 3.2.3. Repudiation
 
 - Actor attempts to circumvent the conditions for logging a performed action (f.e., by crafting the right HTTP(S) packets).
 - Actor attempts to modify the server logs (f.e., by using an injection vulnerability).
 - User attempts to post comment / upload CAFF in a way that the logged user information will be incorrect (f.e., by crafting the right HTTP(S) packets).
 
-### 2.4.4. Information disclosure
+### 3.2.4. Information disclosure
 
 - Actor attempts to read data directly from the database (f.e., by using an injection vulnerability).
 - Actor attempts to intercept the communication between the webserver and a user or administrator.
 
-### 2.4.5. Denial of Service
+### 3.2.5. Denial of Service
 
 - Actor attempts to overload the webserver by sending too many requests (f.e, login requests).
 - User attempts to upload a malformed / oversized / too many CAFF file(s) to block other uploads or put strain on the server.
 - Non-registered actor attempts to block access to a database by inserting data into the database that blocks the data handler from further read actions.
 
-### 2.4.6. Elevation of Privilege
+### 3.2.6. Elevation of Privilege
 
 - User attempts to gain administrator privileges by hijacking an administrator's session.
 - User attempts to become an administrator by modifying the user database (f.e., by using an injection vulnerability).
 - User attempts to achieve arbitrary code execution or shell access on the server by exploiting a memory corruption vulnerability in some component of the system (like the CAFF parser, which is written in C/C++, a no-memory-safe language, and processes files uploaded by the users).
 
-## 2.5. Security mechanisms
+## 3.3. Security mechanisms
 
 - Authentication is done through a username and a password.
 - Passwords provided during registration are hashed and salted using Argon2, then stored in the User database.
@@ -163,30 +172,30 @@ In the following, the role "actor" signifies any of the following 3 roles:
   - CAFF downloads, uploads, comments: 10 / m
   - Administrator-only actions: 30 / m
 
-## 2.6. Component diagram of the server backend
+## 3.4. Component diagram of the server backend
 
 ![](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Component-Diagram.png)
 
-## 2.7. Sequence diagrams (<- give this a better name)
+## 3.5. Sequence diagrams (<- give this a better name)
 
 Note: Use the same components as on the component diagram!!!
 
-### 2.7.1. Login
+### 3.5.1. Login
 
-### 2.7.2. Register
+### 3.5.2. Register
 
-### 2.7.3. Upload CAFF
+### 3.5.3. Upload CAFF
 
-### 2.7.4. Download CAFF
+### 3.5.4. Download CAFF
 
-### 2.7.5. Search CAFF
+### 3.5.5. Search CAFF
 
-### 2.7.6. Comment on uploaded CAFF
+### 3.5.6. Comment on uploaded CAFF
 
-### 2.7.7. Modify password (own and another user's)
+### 3.5.7. Modify password (own and another user's)
 
-### 2.7.8. Delete user
+### 3.5.8. Delete user
 
-### 2.7.9. Delete uploaded CAFF files
+### 3.5.9. Delete uploaded CAFF files
 
-### 2.7.10. Delete comments on uploaded CAFF files
+### 3.5.10. Delete comments on uploaded CAFF files
