@@ -97,9 +97,24 @@ Finally, we present a dynamic view of our use-cases and abuse-cases in the the f
 
 ## 3.1. Assets and data-flow
 
+Based on our requirements, we can immediately identify certain logical assets of the system:
+- A user database is required for storing the username and password of each user. This is also needed for identifying which account should have administrator privileges.
+- A comment database is required for storing the comments posted by the users. Entries in this database must store an identifier of the CAFF upload, under which the comment is supposed to be displayed. It should also store the username or id of the poster, the comment's text contents, and, ideally, also a timestamp.
+- A CAFF database is required for storing the uploaded CAFF files, alongside the header information extracted by the CAFF parser (like the creator name), the upload date, the uploader's username and other metadata.
+- A log database is required for storing event logs.
+
+Additionally, all the listed databases should be accessed by a handler component. We already mentioned the CAFF parser too, which is another logical asset of the system. Finally, authentication and access-control should both be logical assets.
+
+The following data-flow diagram outlines the basic components (logical assets) of the system, and the types of messages traveling between them.
+
 ![](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Data-flow.png)
 
+Physical assets of the system include the mobile phone, which runs the client application, the server computer. 
+Additional physical assets, like the network infrastructure between the client and the server, and human assets are outside the scope of the current design document.
+
 ## 3.2. Threat and vulnerability analysis
+
+The following subsections, corresponding to the STRIDE model, contain different threats and abuse cases, using a variety of attacker models, that have to be considered when planning and implementing the security mechanisms of the future system.
 
 In the following, the role "actor" signifies any of the following 3 roles:
   - Non-registered actor
@@ -149,13 +164,19 @@ In the following, the role "actor" signifies any of the following 3 roles:
 
 ## 3.3. Security mechanisms
 
+In this subsection, we address all threats and abuse cases described in the previous subsection, and provide some specific technologies or design patterns that should be implemented in in order to fulfill the security requirements that are expected of our system.
+
+Relating to authentication, and confidentiality:
 - Authentication is done through a username and a password.
 - Passwords provided during registration are hashed and salted using Argon2, then stored in the User database.
 - Usernames provided during registration are stored in the User database in plaintext format.
+- Client-Server communication is done through the HTTPS protocol, which includes encryption for all data sent through the communication channel. Additionally, the secure flag must be set for all cookies, and the use of other available security features should be considered.
 
+Relating to access-control:
 - Administrator specific features are not available for regular users.
 - The Access control component supervises administrator specific features.
 
+Relating to logging and auditing:
 - The Log Data handler creates an entry inside the Log database any time one of the following events occures:
   - A new user is registered
   - A login attempt is made (successful or failed)
@@ -165,15 +186,13 @@ In the following, the role "actor" signifies any of the following 3 roles:
   - A comment is posted / deleted
   - An error or exception is thrown in any component of the system
 
+Relating to input handling:
 - Input sanitization is performed in the data handler components before any interaction with the database.
-
-- The CAFF file parser rejects CAFF files that are too large or malformed.
-
-- Client-Server communication is done through the HTTPS protocol, which includes encryption for all data sent through the communication channel, and the secure flag is set for all cookies.
-
 - The non-memory-safe components of the system should be thoroughly reviewed and tested using static and dynamic methods.
 - A coding conventions should be enforced for all languages used. This is especially important for any non-memory-safe languages used.
+- The CAFF file parser rejects CAFF files that are too large or malformed.
 
+Relating to availability and defense against denial-of-service attempts:
 - Rate limiting should be implemented for each remote IP address (user connection):
   - Register attempts: 10 / h
   - Login attempts: 30 / m
