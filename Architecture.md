@@ -66,6 +66,9 @@ The functional requirements also highlight the use-cases, which are displayed on
 
 ### 2.2.3. Availability
 
+- The system load what an individual user can cause to the system should be limited.
+- Users should not be able to affect the connectivity between the internal components of the system.
+
 ### 2.2.4. Authentication
 
 - Users can only interact with the application after logging in.
@@ -76,16 +79,23 @@ The functional requirements also highlight the use-cases, which are displayed on
 
 - Without logging in, the application only shows the login screen.
 - Only administrators can:
-  - Modify another user's password
-  - Delete a user
-  - Delete uploaded CAFF files
-  - Delete comments on uploaded CAFF files
+  - Modify another user's password.
+  - Delete a user.
+  - Delete uploaded CAFF files.
+  - Delete comments on uploaded CAFF files.
 
 ### 2.2.6. Auditing
 
-- The server must log all user interactions, errors, and database changes
+- The server must log all user interactions, errors, and database changes.
 
-## 3.1. Assets and data flow
+# 3. Design
+
+In this section we enumerate the different assets present in our architecture, and show their connectivity using a data-flow diagram.
+Next, using the STRIDE model, we analyze the possible threats our system may face during its operation, and then we address each threat with corresponding security mechanisms we plan to implement.
+In the following subsection, we present the UMLSec-extended component diagram of the designed system.
+Finally, we present a dynamic view of our use-cases and abuse-cases in the the form of sequence diagrams.
+
+## 3.1. Assets and data-flow
 
 ![](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Data-flow.png)
 
