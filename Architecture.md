@@ -126,7 +126,7 @@ In the following, the role "actor" signifies any of the following 3 roles:
 
 - User attempts to gain administrator privileges by hijacking an administrator's session.
 - User attempts to become an administrator by modifying the user database (f.e., by using an injection vulnerability).
-- User attempts to achieve arbitrary code execution or shell access on the server by exploiting a memory corruption vulnerability in some component of the system (like the CAFF parser, which is written in C/C++, a no-memory-safe language).
+- User attempts to achieve arbitrary code execution or shell access on the server by exploiting a memory corruption vulnerability in some component of the system (like the CAFF parser, which is written in C/C++, a no-memory-safe language, and processes files uploaded by the users).
 
 ## 2.5. Security mechanisms
 
