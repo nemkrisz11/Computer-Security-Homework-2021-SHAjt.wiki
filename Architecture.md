@@ -74,7 +74,7 @@ Technology stack (beautify pls):
 
 ### 2.2.6. Auditing
 
-- The must log all user interactions
+- The server must log all user interactions, errors, and database changes
 
 ## 2.3. Assets and data flow
 
