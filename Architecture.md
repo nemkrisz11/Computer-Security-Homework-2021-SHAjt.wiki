@@ -228,3 +228,34 @@ Note: Use the same components as on the component diagram!!!
 ### 3.5.9. Delete uploaded CAFF files
 
 ### 3.5.10. Delete comments on uploaded CAFF files
+
+# 4. Testing
+
+## 4.1. Functional testing (draft)
+
+- Backend:
+  - Unit Tests for each use-case and functional req.
+  - PyTest
+  - Mocking (for db, etc.)
+
+- Parser:
+  - Unit test with example files
+
+- Frontend:
+  - Mocked backend (if packets go out correctly)
+
+## 4.2 Security testing (draft)
+
+- Coding standards and static analysis:
+  - Python -> PEP8 (enforced with PyLint + SonarCloud, include security plugin: https://libraries.io/pypi/pylint-secure-coding-standard)
+  - Kotlin official coding standards (Android Developers)
+  - C++17 -> SonarCloud (in GitHub CI pipeline)
+
+- Dynamic testing of the CAFF parser:
+  - Valgrind
+  - Fuzzer -> AFL
+  
+- Acceptance criteria: 
+  - No memory leaks
+  - No true positive issues and vulnerabilities from static analysis tools
+  - 2 fuzzer tests: run for 4 hours -> fix issues -> run again for 2 hours -> if no unique crashes, done
