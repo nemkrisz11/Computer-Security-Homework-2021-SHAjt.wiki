@@ -205,9 +205,7 @@ Relating to availability and defense against denial-of-service attempts:
 
 ![](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Component-Diagram.png)
 
-## 3.5. Sequence diagrams (<- give this a better name)
-
-Note: Use the same components as on the component diagram!!!
+## 3.5. Dynamic functionality
 
 ### 3.5.1. Login
 
@@ -231,31 +229,34 @@ Note: Use the same components as on the component diagram!!!
 
 # 4. Testing
 
-## 4.1. Functional testing (draft)
+In this section we list the different software and techniques we plan to use for testing the functionality and security of our system.
+For the purpose of testing, we divide the system into three main components: the CAFF parser, the backend and the frontend, since these three components will be implemented using different programming languages, and serve wildly different functionalities.
 
-- Backend:
-  - Unit Tests for each use-case and functional req.
-  - PyTest
-  - Mocking (for db, etc.)
+## 4.1. Functional testing
 
-- Parser:
-  - Unit test with example files
+The purpose of functional testing is to validate that the software components act in accordance with their pre-defined functional requirements.
 
-- Frontend:
-  - Mocked backend (if packets go out correctly)
+For testing the CAFF parser, we will create unit-tests, which will will run the CAFF parser on the example CAFF files.
+The unit-tests can be considered successful, if the header fields are correctly collected from the file (according to the CAFF file specification), and the exported raw image data can be displayed by the python imaging library.
 
-## 4.2 Security testing (draft)
+We will create unit-tests for all functions of the backend (f.e., adding a comment, deleting a user, etc). 
+The tests will use mock objects for the database and the client (with different privileges). 
+The unit tests will be ran using PyTest.
 
-- Coding standards and static analysis:
-  - Python -> PEP8 (enforced with PyLint + SonarCloud, include security plugin: https://libraries.io/pypi/pylint-secure-coding-standard)
-  - Kotlin official coding standards (Android Developers)
-  - C++17 -> SonarCloud (in GitHub CI pipeline)
+The testing of the frontend android application will be done using unit-test, with a mocked backend.
+We will test if the packets sent by the application are correct.
 
-- Dynamic testing of the CAFF parser:
-  - Valgrind
-  - Fuzzer -> AFL
-  
-- Acceptance criteria: 
-  - No memory leaks
-  - No true positive issues and vulnerabilities from static analysis tools
-  - 2 fuzzer tests: run for 4 hours -> fix issues -> run again for 2 hours -> if no unique crashes, done
+## 4.2 Security testing
+
+We use three different languages across all components of the system: Python, C++17, and Kotlin.
+
+We plan to setup a CI pipeline on GitHub, which will run a few different static analysis tools on our code:
+- Python -> PEP8 enforced with PyLint ([PyLint security plugin](https://libraries.io/pypi/pylint-secure-coding-standard)), SonarCloud
+- C++17 -> SonarCloud (in GitHub CI)
+- Kotlin -> SonarCloud (in GitHub CI)
+
+For the dynamic testing of the CAFF parser, we plan to use the AFL fuzzer and Valgrind.
+The acceptance criteria for our dynamic tests are:
+- No memory leaks
+- No true positive issues and vulnerabilities from static analysis tools
+- 2 fuzzer tests: run for 4 hours -> fix issues, retest with same inputs -> run again for 2 hours -> if no unique crashes, done
