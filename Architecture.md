@@ -209,23 +209,45 @@ Relating to availability and defense against denial-of-service attempts:
 
 ### 3.5.1. Login
 
+![](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Sequence%20diagrams/Sequence_Login.png)
+
 ### 3.5.2. Register
+
+![](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Sequence%20diagrams/Sequence_Register.png)
 
 ### 3.5.3. Upload CAFF
 
+![](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Sequence%20diagrams/Sequence_CAFF_Upload.png)
+
 ### 3.5.4. Download CAFF
+
+![](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Sequence%20diagrams/Sequence_CAFF_Download.png)
 
 ### 3.5.5. Search CAFF
 
+![](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Sequence%20diagrams/Sequence_CAFF_Search.png)
+
 ### 3.5.6. Comment on uploaded CAFF
+
+![](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Sequence%20diagrams/Sequence_Comment.png)
 
 ### 3.5.7. Modify password (own and another user's)
 
+![](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Sequence%20diagrams/Sequence_Modify_UserPassword.png)
+
+![](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Sequence%20diagrams/Sequence_Modify_UserPassword_Admin.png)
+
 ### 3.5.8. Delete user
+
+![](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Sequence%20diagrams/Sequence_Delete_User.png)
 
 ### 3.5.9. Delete uploaded CAFF files
 
+![](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Sequence%20diagrams/Sequence_CAFF_Delete.png)
+
 ### 3.5.10. Delete comments on uploaded CAFF files
+
+![](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Sequence%20diagrams/Sequence_Delete_Comment.png)
 
 # 4. Testing
 
