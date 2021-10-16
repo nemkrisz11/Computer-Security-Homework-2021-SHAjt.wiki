@@ -242,7 +242,7 @@ The session and privilege checks on the other sequence diagrams also cover many 
 
 User logins are handled by the authentication component. The login action requires two parameters, a username and a password.
 The Authentication Component will request the password hash belonging to username from the User Data Handler.
-It will then hash the received password, and compare it to the on stored in the database.
+It will then hash the received password, and compare it to the stored one which came from the database.
 On success, the user's session is activated, and the successful login event is logged.
 On failure, the login is rejected, and the failed login event is logged.
 
@@ -284,7 +284,7 @@ The user will pass the search criteria, the CAFF Data Handler will perform the f
 
 Since this action requires login, the Authentication Component must validate the user's session cookie. Unauthenticated requests will be logged.
 Comments are sent by the user as string parameters, and the relevant caff_id also has to be passed in the request.
-The Commend Data Handler must check if the caff_id actually belongs to a real, previously uploaded CAFF file before the comment data can be stored in the Commend Database.
+The Commend Data Handler must check if the caff_id actually belongs to a real, previously uploaded CAFF file before the comment data can be stored in the Comment Database.
 
 ![](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Sequence%20diagrams/Sequence_Comment.png)
 
