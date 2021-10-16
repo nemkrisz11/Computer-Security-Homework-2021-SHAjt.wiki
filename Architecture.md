@@ -333,11 +333,16 @@ If the required authentication and privilege checks are successful, the Comment 
 The sequence diagram below shows a specific abuse-case: an attempt to perform a NoSQL injection attack on the login page.
 We enforce the expected parameter types (in this case, string) on the parameters in the request, which is enough to mitigate NoSQL injection in the case of MongoDB (PyMongo).
 
-The user on this sequence diagram attempts to pass dictionary objects as the username and password parameters, expecting to receive back all entries or the first entry from the User Database (depending on the query function used), since the request is made for entries where the username and password are not equal to 1.
+The user on this sequence diagram attempts to pass dictionary objects as the username and password parameters, expecting to receive back all entries or the first entry from the User Database (depending on the query function used), since the request is made for entries where the username and password are not equal to 1 (will match everything).
+
+Since the parameters are converted to strings, the username query will run normally, but will not find any matches to the string `'{"$ne":1}'`.
 
 ![](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Sequence%20diagrams/Sequence_Abuse_NoSQL_Injection.png)
 
 ### 3.5.12. Specific abuse-case: Brute-force login
+
+In this example the user repeatedly sent login requests to the server, attempting some form of brute-force attack or denial-of-service.
+We do not plan on implementing account locking for too many failed logins, but the IP-based rate-limiting will help mitigate the previously mentioned attacks.
 
 ![](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Sequence%20diagrams/Sequence_Abuse_DOS.png)
 
