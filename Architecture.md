@@ -114,7 +114,7 @@ Additional physical assets, like the network infrastructure between the client a
 
 ## 3.2. Threat and vulnerability analysis
 
-The following subsections, corresponding to the STRIDE model, contain different threats and abuse cases, using a variety of attacker models, that have to be considered when planning and implementing the security mechanisms of the future system.
+The following subsections, corresponding to the STRIDE model, contain different threats and abuse-cases, using a variety of attacker models, that have to be considered when planning and implementing the security mechanisms of the future system.
 
 In the following, the role "actor" signifies any of the following 3 roles:
   - Non-registered actor
@@ -164,7 +164,7 @@ In the following, the role "actor" signifies any of the following 3 roles:
 
 ## 3.3. Security mechanisms
 
-In this subsection, we address all threats and abuse cases described in the previous subsection, and provide some specific technologies or design patterns that should be implemented in in order to fulfill the security requirements that are expected of our system.
+In this subsection, we address all threats and abuse-cases described in the previous subsection, and provide some specific technologies or design patterns that should be implemented in in order to fulfill the security requirements that are expected of our system.
 
 Relating to authentication, and confidentiality:
 - Authentication is done through a username and a password.
@@ -232,47 +232,114 @@ The `Authentication` and `Access Control` components are critical, since they fu
 
 ## 3.5. Dynamic functionality
 
-### 3.5.1. Login
+In this section we present a dynamic view of the way our use-cases are handled by the server backend.
+The sequence diagrams are intended to provide a high-level view of the functionality, and do not show all function calls and checks the final implementation will have.
+
+Subsections 3.5.11. and 3.5.12. provide examples of how some very specific abuse-cases are handled.
+The session and privilege checks on the other sequence diagrams also cover many of the abuse-cases we previously listed.
+
+### 3.5.1. Login / Logout
+
+User logins are handled by the authentication component. The login action requires two parameters, a username and a password.
+The Authentication Component will request the password hash belonging to username from the User Data Handler.
+It will then hash the received password, and compare it to the on stored in the database.
+On success, the user's session is activated, and the successful login event is logged.
+On failure, the login is rejected, and the failed login event is logged.
 
 ![](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Sequence%20diagrams/Sequence_Login.png)
 
+We did not prepare separate sequence diagrams for the logout action (on user request or session timeout).
+The logout request has two parameters, the username and the session. The authentication component will check if the session is active, and belongs to the user referenced by the username parameter, and will invalidate the session on success.
+
 ### 3.5.2. Register
+
+Users can register an account using a username and a password.
+The username must be unique.
+The user's password is hashed and stored in the User Database, along with the username.
 
 ![](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Sequence%20diagrams/Sequence_Register.png)
 
 ### 3.5.3. Upload CAFF
 
+Since this action requires login, the Authentication Component must validate the user's session cookie. Unauthenticated requests will be logged.
+The uploaded CAFF file is parsed, and the information extracted by the parser and the uploader's username is stored in a structured way inside the CAFF Database.
+
 ![](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Sequence%20diagrams/Sequence_CAFF_Upload.png)
 
 ### 3.5.4. Download CAFF
+
+Since this action requires login, the Authentication Component must validate the user's session cookie. Unauthenticated requests will be logged.
+The requested CAFF will be fetched by the CAFF Data Handler, and the CAFF data will be sent back to the user.
 
 ![](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Sequence%20diagrams/Sequence_CAFF_Download.png)
 
 ### 3.5.5. Search CAFF
 
+Since this action requires login, the Authentication Component must validate the user's session cookie. Unauthenticated requests will be logged.
+The user will pass the search criteria, the CAFF Data Handler will perform the filtering on the stored CAFF files, and the user will receive back the list of relevant caff_ids, for which the client will automatically download the preview and comment data.
+
 ![](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Sequence%20diagrams/Sequence_CAFF_Search.png)
 
 ### 3.5.6. Comment on uploaded CAFF
+
+Since this action requires login, the Authentication Component must validate the user's session cookie. Unauthenticated requests will be logged.
+Comments are sent by the user as string parameters, and the relevant caff_id also has to be passed in the request.
+The Commend Data Handler must check if the caff_id actually belongs to a real, previously uploaded CAFF file before the comment data can be stored in the Commend Database.
 
 ![](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Sequence%20diagrams/Sequence_Comment.png)
 
 ### 3.5.7. Modify password (own and another user's)
 
+Since this action requires login, the Authentication Component must validate the user's session cookie. Unauthenticated requests will be logged.
+A user attempting to modify their own password will have to send the new password as a parameter.
+The User Data Handler will hash the new password, and will replace the old password hash with the new one in the User Database.
+
 ![](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Sequence%20diagrams/Sequence_Modify_UserPassword.png)
+
+Modifying another user's password is a privileged function, and there is an additional privilege check involved in the request, which is handled by the Access Control Component.
+If the privilege check succeeds, the modification of the password hash happens the same way as previously detailed.
 
 ![](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Sequence%20diagrams/Sequence_Modify_UserPassword_Admin.png)
 
 ### 3.5.8. Delete user
 
+Since this action requires login, the Authentication Component must validate the user's session cookie. Unauthenticated requests will be logged.
+This is a privileged function, and there is an additional privilege check involved in the request, which is handled by the Access Control Component.
+
+If the required authentication and privilege checks are successful, the User Data Handler will simply delete the entry from the User Database, which belongs to the username sent in the request parameter.
+
 ![](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Sequence%20diagrams/Sequence_Delete_User.png)
 
 ### 3.5.9. Delete uploaded CAFF files
+
+Since this action requires login, the Authentication Component must validate the user's session cookie. Unauthenticated requests will be logged.
+This is a privileged function, and there is an additional privilege check involved in the request, which is handled by the Access Control Component.
+
+If the required authentication and privilege checks are successful, the CAFF Data Handler will simply delete the entry from the CAFF Database, which belongs to the caff_id sent in the request parameter.
 
 ![](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Sequence%20diagrams/Sequence_CAFF_Delete.png)
 
 ### 3.5.10. Delete comments on uploaded CAFF files
 
+Since this action requires login, the Authentication Component must validate the user's session cookie. Unauthenticated requests will be logged.
+This is a privileged function, and there is an additional privilege check involved in the request, which is handled by the Access Control Component.
+
+If the required authentication and privilege checks are successful, the Comment Data Handler will simply delete the entry from the Comment Database, which belongs to the comment_id sent in the request parameter.
+
 ![](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Sequence%20diagrams/Sequence_Delete_Comment.png)
+
+### 3.5.11. Specific abuse-case: NoSQL injection on login
+
+The sequence diagram below shows a specific abuse-case: an attempt to perform a NoSQL injection attack on the login page.
+We enforce the expected parameter types (in this case, string) on the parameters in the request, which is enough to mitigate NoSQL injection in the case of MongoDB (PyMongo).
+
+The user on this sequence diagram attempts to pass dictionary objects as the username and password parameters, expecting to receive back all entries or the first entry from the User Database (depending on the query function used), since the request is made for entries where the username and password are not equal to 1.
+
+![](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Sequence%20diagrams/Sequence_Abuse_NoSQL_Injection.png)
+
+### 3.5.12. Specific abuse-case: Brute-force login
+
+![](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Sequence%20diagrams/Sequence_Abuse_DOS.png)
 
 # 4. Testing
 
