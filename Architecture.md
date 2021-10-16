@@ -201,9 +201,34 @@ Relating to availability and defense against denial-of-service attempts:
   - CAFF downloads, uploads, comments: 10 / m
   - Administrator-only actions: 30 / m
 
-## 3.4. Component diagram of the server backend
+## 3.4. Static view of the server backend components
+
+Based on our use-cases and dataflow diagram, we created a component diagram of the server backend, which can provide a full, static view of the system's components, and their published internal and external interfaces.
+The component diagram of the server backend can be seen below.
 
 ![](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Component-Diagram.png)
+
+On the left border of the CAFF repository system are the published external interfaces.
+These represent the different use-cases of the system, in other words, the different types of HTTP GET or POST requests sent by the client, which our system is willing to handle (has a defined function for).
+
+We marked some of the external interfaces as critical in terms of security.
+These interfaces are the ones which can trigger functions that handle or return some form of user data.
+For example, the `Request User Data` interface (used when the admin checks the list of users) must never reveal password hashes or sensitive user data to the admin, or anyone (secrecy: password, high: user data). 
+
+The channel between the client and the server must be encrypted (e.g. by using HTTPS), especially since all requests have some form of sensitive data. Login and Register requests send the user password to the server, and all actions which require login will send the active session's cookie to the server. These secrecy requirements are considered trivial, and are not displayed as UMLSec notes on the component diagram.
+
+The internal components of the backend, and their role in the system:
+- `Authenticator`: Handles logins and logouts, and verifies if a session is active.
+- `Access Control`: Verifies user privileges.
+- `Log Data Handler` and `Log Database`: Keeps logs of user interactions and internal events. For the list of logged events, see Section 3.3.
+- `User Data Handler` and `User Database`: Stores and manages usernames, passwords, admin flags.
+- `Comment Data Handler` and `Comment Database`: Stores and manages comments by id, username, and content.
+- `CAFF Data Handler` and `CAFF Database`: Stores and manages CAFF data by different header fields, timing information, and raw image data.
+
+The most critical internal component of the system is the `User Database`, since it stores the password hashes of the users, which must never be revealed to any users or admins, and must never be modified without the correct privileges. The admin flag must never be modified as a result of any external interaction, which is why input sanitization is critical.
+
+All other databases are critical too, since data integrity must be preserved.
+The `Authentication` and `Access Control` components are critical, since they fulfill crucial security roles, and must not be bypassable.
 
 ## 3.5. Dynamic functionality
 
