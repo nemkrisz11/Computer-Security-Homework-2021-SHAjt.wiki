@@ -3,6 +3,8 @@
 <TODO: Sonar results, coverage>
 
 <TODO: Valgrind results>
+The valgrind logs can be viewed in the following [link](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/tree/main/Documentation/valgrind).
+
 
 <TODO: Fuzzer results>
 
