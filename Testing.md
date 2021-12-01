@@ -1,7 +1,9 @@
 # CAFF Parser
 
-<TODO: Sonar results>
+<TODO: Sonar results, coverage>
+
 <TODO: Valgrind results>
+
 <TODO: Fuzzer results>
 
 # Backend API
