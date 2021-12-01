@@ -4,8 +4,6 @@
 
 All components of the server backend were implemented as containerized applications. The multi-container application is managed through docker-compose. 
 
-<TODO: Talk more about docker>
-
 The backend is made up of the following components.
 
 ### Flask container
