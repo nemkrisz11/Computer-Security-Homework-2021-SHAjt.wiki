@@ -67,33 +67,16 @@ The API for responses and requests use the following schemas in the body
 
 | Functional requirement | Responsible component | Description |
 | --- | --- | --- |
-| Register an account | RegisterApi | Based on the username and password
-given in the body of the POST request the component creates a new user |
-| Login user | LoginApi |  Based on the username and password given in
-the body of the POST request the component verifies the user |
-| Delete uploaded CAFF files as administrator | CaffDataApi | If the
-user is administrator the component removes the file from the database
-based on the id in the DELETE request|
-| Delete comments | CommentApi | If the user is administrator the
-component removes the comment based on the comment and caff id in the
-DELETE request |
-| Delete users | UserDataApi | If the user is administrator the
-component removes the user based on the username in the DELETE request |
-| Modify a user's account password | PasswordChangeApi | Based on the
-username and password given in the body of the POST request the
-component updates the password for the user. If the current user is
-administrator  |
-| Browse CAFF files | CaffSearchApi | Any logged in user can search for
-stored CAFF files filtered by the parameters, listed in the table above,
-given in the query |
-| Upload CAFF files | CaffUploadApi | Users can upload CAFF files via
-POST request. The file from the request will be extracted and parsed in
-order to save |
-| Download CAFF files | CaffDownloadApi | Users can download CAFF files
-via GET request containing the file's id |
-| Write comments | CommentApi | Users can post comments to CAFF files.
-The component extracts the id of the file and the text of the comment
-from the request's body |
+| Register an account | RegisterApi | Based on the username and password given in the body of the POST request the component creates a new user |
+| Login user | LoginApi |  Based on the username and password given in the body of the POST request the component verifies the user |
+| Delete uploaded CAFF files as administrator | CaffDataApi | If the user is administrator the component removes the file from the database based on the id in the DELETE request|
+| Delete comments | CommentApi | If the user is administrator the component removes the comment based on the comment and caff id in the DELETE request |
+| Delete users | UserDataApi | If the user is administrator the component removes the user based on the username in the DELETE request |
+| Modify a user's account password | PasswordChangeApi | Based on the username and password given in the body of the POST request the component updates the password for the user. If the current user is administrator  |
+| Browse CAFF files | CaffSearchApi | Any logged in user can search for stored CAFF files filtered by the parameters, listed in the table above, given in the query |
+| Upload CAFF files | CaffUploadApi | Users can upload CAFF files via POST request. The file from the request will be extracted and parsed in order to save |
+| Download CAFF files | CaffDownloadApi | Users can download CAFF files via GET request containing the file's id |
+| Write comments | CommentApi | Users can post comments to CAFF files. The component extracts the id of the file and the text of the comment from the request's body |
 | Store the uploaded CAFF files | CaffUploadApi | The CAFF files are stored in the container on a separated volume |
 | Parse the uploaded CAFF files | CaffParser | The CAFF parser service provides an intercae to process and parse the CAFF files from byte arrays into an interpretable form |
 | Preview of CAFF file | Caff Data handler | The CAFF parser are applied on the byte format files and the necessary features are extracted |
