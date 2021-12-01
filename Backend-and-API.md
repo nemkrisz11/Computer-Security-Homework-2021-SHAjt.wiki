@@ -89,4 +89,6 @@ Security requirements are fulfilled via the below detailed way.
 | --- | --- | --- |
 | Not store user passwords in plaintext | User model | The User model provides interface to hash passwords, which is applied during the registration process |
 | Password hashes must never be displayed | User data handler | The API of the data handler does not provide any interface through that the passwords could be get via requests |
-
+| Limited system loading per user | API | Every API is responsible for defining limit decorators via that the rnumber of requests by any user is limited |
+| Users can only interact with the application after logging in | LoginApi | User must have a valid JWT token for every request |
+| The server must log all user interactions, errors, and database changes | Log handler | The log hanlders are defined globally and used by every API locally at every action |
