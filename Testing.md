@@ -12,6 +12,8 @@ The analyzer didn't show any possible bug in the code.
 ### Security hotspots
 The analyzer didn't show any security-related issue in the code.
 
+## Dynamic test
+We used the given test files to test the whole parser component. With this, we accomplished 91.8 % coverage, 100% function coverage, only the error throw lines were not covered because the test files were valid. Because of this, these tests only covered the valid use-case and that's why we used fuzzing to determine problems with the malformed file handling.
 
 ## Valgrind
 
