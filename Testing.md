@@ -1,5 +1,9 @@
 # CAFF Parser
 
+<TODO: Sonar results>
+<TODO: Valgrind results>
+<TODO: Fuzzer results>
+
 # Backend API
 
 ## Static code check
@@ -25,5 +29,7 @@ The tests cover all main functions of the application, and the most common error
 The CI pipeline launched the backend components using docker-compose, and executed the pytest tests inside the flask container. The coverage reports were copied to the CI machine, and handed to the Sonar scanner for evaluation. We reviewed our test coverage reports, and implemented additional test cases to improve coverage.
 
 <TODO: More test descriptions?>
+
+<TODO: Parser+Backend test=integration test?>
 
 # Frontend
