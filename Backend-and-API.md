@@ -2,9 +2,28 @@
 
 <TODO: Include the arch diagram after merging the backend branch>
 
-<TODO: Talk about docker>
+All components of the server backend were implemented as containerized applications. The multi-container application is managed through docker-compose. 
 
-<TODO: Talk about the technologies used, and the reasons behind our choices>
+<TODO: Talk more about docker>
+
+The backend is made up of the following components.
+
+### Flask container
+
+The flask container publishes port 5000, and provides all the different API functions on this port. It includes a Gunicorn WSGI HTTP server. 
+API function calls are routed to the different endpoints defined by the flask application, and the applications responds with different HTTP messages.
+
+### MongoDB container
+
+We use a MongoDB database for storing all our user and CAFF data. The database (called "CaffDatabase") is made available by this container on port 27017.
+
+### Redis container
+
+We use a Redis in-memory database for storing invalidated JWTs. When a user logs out, the JWT corresponding to their current session is blacklisted by the flask application, which uses this Redis database for storing it until it expires.
+
+### Nginx container
+
+The Nginx container makes the flask API functions available from the outside. It publishes port 8080, and routes the requests and responses between the client outside the container network and the backend components. This container is also responsible for enforcing HTTPS by rerouting all insecure HTTP traffic to the HTTPS endpoints. Currently, for demo purposes, we use a self-signed certificate for HTTPS.
 
 # API description
 The API for responses and requests use the following schemas in the body
