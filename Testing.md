@@ -13,7 +13,7 @@ The analyzer didn't show any possible bug in the code.
 The analyzer didn't show any security-related issue in the code.
 
 ## Dynamic tests
-We used the given test files to test the whole parser component. With this, we accomplished 91.8 % line coverage, 100% function coverage, only the error throw lines were not covered because the test files were valid. Because of this, these tests only covered the valid use-case and that's why we used fuzzing to determine problems with the malformed file handling.
+We used the given test files to test the whole parser component. With this, we accomplished 91.8 % coverage, 100% function coverage, only the error throw lines were not covered because the test files were valid. Because of this, these tests only covered the valid use-case and that's why we used fuzzing to determine problems with the malformed file handling.
 
 ## Valgrind
 
@@ -47,14 +47,10 @@ One of them warned us about not having set up CSRF protection in the flask appli
 The second report related to the logging in the flask application. It warned us to never log sensitive information, store our logs in a secure location, and make sure the logged information is accurate. We reviewed our logging process, and found no such issues with our implementation.
 
 ## Dynamic tests
-The flask application was tested using pytest to 94.2% code coverage, which was deemed acceptable given the time constraints of the project.
-The tests cover all main functions of the application, and the most common errors and misuse-cases. Additional checks and responses were implemented in the flask application based on the output of the test, mostly to avoid "internal server error" responses and return more specific error information instead.
+The flask application was tested using pytest to 94.2% code coverage, with [29 unit and integration test cases](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/tree/main/Backend/test/unit), which was deemed acceptable given the time constraints of the project.
+The tests cover all main functions of the application, and the most common errors and misuse-cases. Additional checks and responses were implemented in the flask application based on the output of the test, mostly to avoid "internal server error" responses and return more specific error information instead. Some of the test cases are integartion tests for the CAFF parser and the backend, where we uploaded CAFF files directly through the API.
 
 The CI pipeline launched the backend components using docker-compose, and executed the pytest tests inside the flask container. The coverage reports were copied to the CI machine, and handed to the Sonar scanner for evaluation. We reviewed our test coverage reports, and implemented additional test cases to improve coverage.
-
-<TODO: More test descriptions?>
-
-<TODO: Parser+Backend test=integration test?>
 
 # Frontend
 
