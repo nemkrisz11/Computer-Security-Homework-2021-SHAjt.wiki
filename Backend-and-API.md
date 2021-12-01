@@ -1,6 +1,24 @@
 # Backend architecture and technologies
 
 # API description
+The API in responses and requests use the following schemas in the body
+| Schema | Properties | 
+| --- | --- |
+| Error | errorId - string<br/>errorMessage - string  |
+| UserCredentials | username - string<br/>password- string  |
+| LoginResult | token - string<br/>expire - integer |
+| ModifyPassword | username - string<br/>password- string  |
+| UserData | username - string<br/>isAdmin - boolean<br/>regDate - integer |
+| UserList | users - array of UserData<br/>totalPages - integer |
+| CaffList | caffs - array of Caff<br/>totalPages - integer |
+| Caff | id - string<br/>numOfCiffs - integer<br/>creationDate - integer<br/>creator - string<br/>uploadDate - integer<br/>uploaderName - string<br/>caffName - string<br/>caffAnimationImage - CaffAnimationImage |
+| CaffAnimationImage | duration - integer<br/>width - integer<br/>height - integer<br/>caption - string<br/>tags - array of string<br/>pixelValues - array of integers |
+| CaffRaw | name - string<br/>application/caff - string in binary format  |
+| CommentToCreate | caffId - string<br/>comment - string  |
+| CommentList | comments - array of Comment<br/>totalPages - integer |
+| Comment| id - string<br/>caffId - string<br/>username - string<br/>comment - string<br/>date - integer |
+
+
 
 | Path | Request method | Parameters | Responses | Description |
 | --- | --- | --- | --- | --- |
