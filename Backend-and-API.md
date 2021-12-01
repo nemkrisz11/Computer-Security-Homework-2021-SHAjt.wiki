@@ -24,6 +24,9 @@ We use a Redis in-memory database for storing invalidated JWTs. When a user logs
 The Nginx container makes the flask API functions available from the outside. It publishes port 8080, and routes the requests and responses between the client outside the container network and the backend components. This container is also responsible for enforcing HTTPS by rerouting all insecure HTTP traffic to the HTTPS endpoints. Currently, for demo purposes, we use a self-signed certificate for HTTPS.
 
 # API description
+The API endpoints can be viewed in the following [swagger descriptor](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/API/server_descriptor.yml) using the online swagger editor.
+
+
 The API for responses and requests use the following schemas in the body
 | Schema | Properties | 
 | --- | --- |
