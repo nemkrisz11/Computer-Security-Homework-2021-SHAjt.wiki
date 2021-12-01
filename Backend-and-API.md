@@ -80,7 +80,7 @@ Functional requirements are fulfilled via the below detailed components the foll
 | Download CAFF files | CaffDownloadApi | Users can download CAFF files via GET request containing the file's id |
 | Write comments | CommentApi | Users can post comments to CAFF files. The component extracts the id of the file and the text of the comment from the request's body |
 | Store the uploaded CAFF files | CaffUploadApi | The CAFF files are stored in the container on a separated volume |
-| Parse the uploaded CAFF files | CaffParser | The CAFF parser service provides an intercae to process and parse the CAFF files from byte arrays into an interpretable form |
+| Parse the uploaded CAFF files | CaffParser | The CAFF parser module provides functionality to process and parse the CAFF files from byte arrays into an interpretable form |
 | Preview of CAFF file | Caff Data handler | The CAFF parser are applied on the byte format files and the necessary features are extracted |
 | Communicate using the HTTP(S) | Nginx | The webserver uses the HTTP(S) protocol |
 
