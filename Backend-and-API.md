@@ -88,9 +88,9 @@ Security requirements are fulfilled via the below detailed way.
 
 | Security requirement | Responsible component | Description |
 | --- | --- | --- |
-| Not store user passwords in plaintext | User model | The User model provides interface to hash passwords, which is applied during the registration process |
-| Password hashes must never be displayed | User data handler | The API of the data handler does not provide any interface through that the passwords could be get via requests |
-| Limited system loading per user | API | Every API is responsible for defining limit decorators via that the rnumber of requests by any user is limited |
+| Not store user passwords in plaintext | User model | The User model provides functionality to hash passwords using the argon2 library, which is applied during the registration process |
+| Password hashes must never be displayed | User data handler | The API of the data handler does not provide any interface which could be used to query the passwords |
+| Limited system loading per user | API | Every API is responsible for defining limit decorators via that the number of requests by any user is limited |
 | Users can only interact with the application after logging in | LoginApi | User must have a valid JWT token for every request |
 | Users can register using a unique username and a chosen password | RegisterApi | User must register with a username and a password that will be validated via the component through the policy checking process |
 | Not possible to register an administrator account using the application interface | RegisterApi | Providing isAdmin attribute via the application interface is not possible because of the implementation of the RegisterApi |
