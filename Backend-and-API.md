@@ -1,7 +1,7 @@
 # Backend architecture and technologies
 
 # API description
-The API in responses and requests use the following schemas in the body
+The API for responses and requests use the following schemas in the body
 | Schema | Properties | 
 | --- | --- |
 | Error | errorId - string<br/>errorMessage - string  |
