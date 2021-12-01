@@ -27,7 +27,7 @@ The Nginx container makes the flask API functions available from the outside. It
 The API endpoints can be viewed in the following [swagger descriptor](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/API/server_descriptor.yml) using the online swagger editor.
 
 
-The API uses the following object schemes in requests and responses
+The API uses the following object schemas in requests and responses.
 | Schema | Properties | 
 | --- | --- |
 | Error | errorId - string<br/>errorMessage - string  |
@@ -45,7 +45,7 @@ The API uses the following object schemes in requests and responses
 | Comment| id - string<br/>caffId - string<br/>username - string<br/>comment - string<br/>date - integer |
 
 
-
+The API endpoints are listed in the table below.
 | Path | Request method | Parameters | Responses | Description |
 | --- | --- | --- | --- | --- |
 | /user | get | page and perpage as optional integer query parameters | 200 - Requested user data according to UserList schema<br/>400 - Invalid request | Get users |
@@ -65,7 +65,7 @@ The API uses the following object schemes in requests and responses
 | /comment | delete | Caff id as mandatory string and commentId as mandatory integer query parameters | 200 - Successful comment removal<br/>400 - Invalid request<br/>404 - Caffnot found | Delete caff |
 
 # Implementation details
-Functional requirements are fulfilled via the below detailed components the following way.
+Functional requirements are fulfilled via the below detailed components the following ways.
 
 | Functional requirement | Responsible component | Description |
 | --- | --- | --- |
@@ -77,14 +77,14 @@ Functional requirements are fulfilled via the below detailed components the foll
 | Modify a user's account password | PasswordChangeApi | Based on the username and password given in the body of the POST request the component updates the password for the user. If the current user is an administrator. If one of the users modifies his own password then no username required in the request, if it is given then the request is rejected if the user is not an administrator  |
 | Browse CAFF files | CaffSearchApi | Any logged in user can search for stored CAFF files filtered by the parameters, listed in the table above, given in the query |
 | Upload CAFF files | CaffUploadApi | Users can upload CAFF files via POST request. The file from the request will be extracted and parsed in order to save |
-| Download CAFF files | CaffDownloadApi | Users can download CAFF files via GET request containing the file's id |
+| Download CAFF files | CaffDownloadApi | Users can download CAFF files via GET request containing the files id |
 | Write comments | CommentApi | Users can post comments to CAFF files. The component extracts the id of the file and the text of the comment from the request's body |
 | Store the uploaded CAFF files | CaffUploadApi | The CAFF files are stored in the container on a separated volume |
 | Parse the uploaded CAFF files | CaffParser | The CAFF parser module provides functionality to process and parse the CAFF files from byte arrays into an interpretable form |
 | Preview of CAFF file | Caff Data handler | The CAFF parser are applied on the byte format files and the necessary features are extracted |
 | Communicate using the HTTP(S) | Nginx | The webserver uses the HTTP(S) protocol |
 
-Security requirements are fulfilled via the below detailed way.
+Security requirements are fulfilled the following ways.
 
 | Security requirement | Responsible component | Description |
 | --- | --- | --- |
