@@ -21,7 +21,12 @@ We supplied one of the given test files as an argument for the parser during the
 The valgrind logs can be viewed on the following [link](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/tree/main/Documentation/valgrind).
 
 ## Fuzzing
-<TODO: Fuzzer results>
+
+We used AFL-2.57b for fuzzing the CAFF parser. We morphed a [very small custom CAFF](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Backend/parser/TestFiles/mini.caff), since the given test files were over the 1MB file size limit of AFL.
+
+Our initial fuzzing exposed several unique crashes, which we corrected by using a safe stream advance method in every step during the CAFF parsing process. Additional fuzzing with the same file revealed no new issues. The AFL outputs are available [here](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/tree/main/Documentation/AFL-out).
+
+It may have been worthwhile to create a second, larger custom CAFF to morph, which includes more sections and image data.
 
 # Backend API
 
