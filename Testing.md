@@ -35,3 +35,7 @@ The CI pipeline launched the backend components using docker-compose, and execut
 <TODO: Parser+Backend test=integration test?>
 
 # Frontend
+
+<TODO: Sonar results>
+
+<TODO: Unit tests>
