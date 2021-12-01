@@ -64,6 +64,7 @@ The API for responses and requests use the following schemas in the body
 | /comment | delete | Caff id as mandatory and commentId as optional string query parameters | 200 - Successful comment removal<br/>400 - Invalid request<br/>404 - Caffnot found | Delete caff |
 
 # Implementation details
+Functional requirements are fulfilled via the below detailed components the following way.
 
 | Functional requirement | Responsible component | Description |
 | --- | --- | --- |
@@ -82,7 +83,7 @@ The API for responses and requests use the following schemas in the body
 | Preview of CAFF file | Caff Data handler | The CAFF parser are applied on the byte format files and the necessary features are extracted |
 | Communicate using the HTTP(S) | Nginx | The webserver uses the HTTP(S) protocol |
 
-
+Security requirements are fulfilled via the below detailed way.
 
 | Security requirement | Responsible component | Description |
 | --- | --- | --- |
