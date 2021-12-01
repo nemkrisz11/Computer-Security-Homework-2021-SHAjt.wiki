@@ -84,4 +84,8 @@ The API for responses and requests use the following schemas in the body
 
 
 
-<TODO: List security requirements and show where and how we fulfilled them>
+| Security requirement | Responsible component | Description |
+| --- | --- | --- |
+| Not store user passwords in plaintext | User model | The User model provides interface to hash passwords, which is applied during the registration process |
+| Password hashes must never be displayed | User data handler | The API of the data handler does not provide any interface through that the passwords could be get via requests |
+
