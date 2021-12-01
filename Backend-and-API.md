@@ -1,6 +1,6 @@
 # Backend architecture and technologies
 
-<TODO: Include the arch diagram after merging the backend branch>
+![](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/System-arch.png)
 
 All components of the server backend were implemented as containerized applications. The multi-container application is managed through docker-compose. 
 
