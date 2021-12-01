@@ -74,7 +74,7 @@ Functional requirements are fulfilled via the below detailed components the foll
 | Delete uploaded CAFF files as administrator | CaffDataApi | If the user is administrator the component removes the file from the database based on the id in the DELETE request|
 | Delete comments | CommentApi | If the user is administrator the component removes the comment based on the comment and caff id in the DELETE request |
 | Delete users | UserDataApi | If the user is administrator the component removes the user based on the username in the DELETE request |
-| Modify a user's account password | PasswordChangeApi | Based on the username and password given in the body of the POST request the component updates the password for the user. If the current user is administrator  |
+| Modify a user's account password | PasswordChangeApi | Based on the username and password given in the body of the POST request the component updates the password for the user. If the current user is an administrator. If one of the users modifies his own password then no username required in the request, if it is given then the request is rejected if the user is not an administrator  |
 | Browse CAFF files | CaffSearchApi | Any logged in user can search for stored CAFF files filtered by the parameters, listed in the table above, given in the query |
 | Upload CAFF files | CaffUploadApi | Users can upload CAFF files via POST request. The file from the request will be extracted and parsed in order to save |
 | Download CAFF files | CaffDownloadApi | Users can download CAFF files via GET request containing the file's id |
