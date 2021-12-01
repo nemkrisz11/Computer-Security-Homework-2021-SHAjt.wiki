@@ -27,7 +27,7 @@ The Nginx container makes the flask API functions available from the outside. It
 The API endpoints can be viewed in the following [swagger descriptor](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/API/server_descriptor.yml) using the online swagger editor.
 
 
-The API uses the following object schemes in request and responses
+The API uses the following object schemes in requests and responses
 | Schema | Properties | 
 | --- | --- |
 | Error | errorId - string<br/>errorMessage - string  |
