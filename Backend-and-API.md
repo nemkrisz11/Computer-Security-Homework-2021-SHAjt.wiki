@@ -88,11 +88,12 @@ Security requirements are fulfilled via the below detailed way.
 
 | Security requirement | Responsible component | Description |
 | --- | --- | --- |
-| Not store user passwords in plaintext | User model | The User model provides functionality to hash passwords using the argon2 library, which is applied during the registration process |
+| Never store passwords in plaintext | User model | The User model provides functionality to hash passwords using the argon2 library, which is applied during the registration and password change process |
 | Password hashes must never be displayed | User data handler | The API of the data handler does not provide any interface which could be used to query the passwords |
-| Limited system loading per user | API | Every API is responsible for defining limit decorators via that the number of requests by any user is limited |
+| Limited system strain per user | API | Every API is responsible for defining limit decorators that limit the number of requests served per IP in a given time window |
 | Users can only interact with the application after logging in | LoginApi | User must have a valid JWT token for every request |
-| Users can register using a unique username and a chosen password | RegisterApi | User must register with a username and a password that will be validated via the component through the policy checking process |
+| Users can register using a unique username and a chosen password | RegisterApi | User must register with a username and a password. The username uniqueness constraint and a password strength constraint is enforced by the API |
 | Not possible to register an administrator account using the application interface | RegisterApi | Providing isAdmin attribute via the application interface is not possible because of the implementation of the RegisterApi |
 | Administrator only actions | API | Every API that provides administrator restricted actions checks the isAdmin attribute for the current user in each case |
-| The server must log all user interactions, errors, and database changes | Log handler | The log hanlders are defined globally and used by every API locally at every action |
+| The server must log all user interactions, errors, and database changes | Log handler | The log hanlders are defined globally and are used by every API locally at every action |
+| The app must communicate with the client over a secure protocol | Reverse proxy | The Nginx proxy enforces the use of HTTPS.
