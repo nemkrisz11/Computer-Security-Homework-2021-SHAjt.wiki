@@ -1,5 +1,11 @@
 # Backend architecture and technologies
 
+<TODO: Include the arch diagram after merging the backend branch>
+
+<TODO: Talk about docker>
+
+<TODO: Talk about the technologies used, and the reasons behind our choices>
+
 # API description
 The API for responses and requests use the following schemas in the body
 | Schema | Properties | 
