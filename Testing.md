@@ -1,11 +1,24 @@
 # CAFF Parser
 
-<TODO: Sonar results, coverage>
+## Static code check
+The c++ code for the parser was analyzed by SonarCloud, which we deployed into GitHub Actions as part of our CI pipeline.
 
-<TODO: Valgrind results>
-The valgrind logs can be viewed in the following [link](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/tree/main/Documentation/valgrind).
+### Code smells
+The initial sonar cloud results showed several code smells, we analyzed the issues and fixed the relevant ones, leaving a few irrelevant code smells.
+
+### Bugs
+The analyzer didn't show any possible bug in the code.
+
+### Security hotspots
+The analyzer didn't show any security-related issue in the code.
 
 
+## Valgrind
+
+We supplied one of the given test files as an argument for the parser during the valgrind mem-check and valgrind found no memory leaks or any errors.
+The valgrind logs can be viewed on the following [link](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/tree/main/Documentation/valgrind).
+
+## Fuzzing
 <TODO: Fuzzer results>
 
 # Backend API
