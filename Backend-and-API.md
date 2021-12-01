@@ -45,3 +45,7 @@ The API for responses and requests use the following schemas in the body
 | /comment | delete | Caff id as mandatory and commentId as optional string query parameters | 200 - Successful comment removal<br/>400 - Invalid request<br/>404 - Caffnot found | Delete caff |
 
 # Implementation details
+
+<TODO: List functional requirements and show how we fulfilled them>
+
+<TODO: List security requirements and show where and how we fulfilled them>
