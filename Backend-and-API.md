@@ -62,7 +62,7 @@ The API uses the following object schemes in requests and responses
 | /caff/download/{id} | get | Caff id as mandatory string path parameter | 200 - Requested caff data as CaffRaw<br/>400 - Invalid request<br/>404 - Caff not found | Download caff |
 | /comment| get | Caff id as mandatory string query parameter and page, perpage as optional integer query parameters | 200 - Comments connected to caff according to CommentList schema<br/>400 - Invalid request | Get users |
 | /comment| post | mandatory CommentToCreate in request body  | 201 - Successful comment creation<br/>400 - Invalid request | Post comment |
-| /comment | delete | Caff id as mandatory and commentId as optional string query parameters | 200 - Successful comment removal<br/>400 - Invalid request<br/>404 - Caffnot found | Delete caff |
+| /comment | delete | Caff id as mandatory string and commentId as mandatory integer query parameters | 200 - Successful comment removal<br/>400 - Invalid request<br/>404 - Caffnot found | Delete caff |
 
 # Implementation details
 Functional requirements are fulfilled via the below detailed components the following way.
