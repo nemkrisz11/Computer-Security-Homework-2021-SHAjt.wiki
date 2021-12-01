@@ -93,5 +93,5 @@ Security requirements are fulfilled via the below detailed way.
 | Users can only interact with the application after logging in | LoginApi | User must have a valid JWT token for every request |
 | Users can register using a unique username and a chosen password | RegisterApi | User must register with a username and a password that will be validated via the component through the policy checking process |
 | Not possible to register an administrator account using the application interface | RegisterApi | Providing isAdmin attribute via the application interface is not possible because of the implementation of the RegisterApi |
-| Administrator only actions | Api | Every API that provides administrator restricted actions checks the isAdmin attribute for the current user in each case |
+| Administrator only actions | API | Every API that provides administrator restricted actions checks the isAdmin attribute for the current user in each case |
 | The server must log all user interactions, errors, and database changes | Log handler | The log hanlders are defined globally and used by every API locally at every action |
