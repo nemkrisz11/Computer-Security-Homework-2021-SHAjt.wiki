@@ -38,20 +38,36 @@ We used Hilt for dependency injection. It's a built on Dagger and it's maintaine
 ## Login & register screen
 The first screen the user come across it the login/register screen. This is where a new user can register with a valid username and a password that meets the requirements, or login with a username-login pair.
 
+<img src="https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Frontend/Android/Screenshots/CaffShop_Login.jpg" width="20%" height="20%">
+<img src="https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Frontend/Android/Screenshots/CaffShop_Register.jpg" width="20%" height="20%">
+
 ## Home screen
 The main screen of the app. This is where the user can browse between uploaded Caff files, upload Caff, navigate to Caff details screen, navigate to Caff search screen, navigate to User profile screen, navigate to Users screen (if admin) and log out.
+
+<img src="https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Frontend/Android/Screenshots/CaffShop_Home.jpg" width="20%" height="20%">
 
 ### Upload dialog
 This is where the user can select a Caff file, name it start the upload operation.
 
+<img src="https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Frontend/Android/Screenshots/CaffShop_Upload.jpg" width="20%" height="20%">
+
 ## Caff details screen
 The screen where the user can see the details of a Caff file. This is where the user can see the the other users and own comments and can add new comment. (If admin can delete comment too.) The user can download the Caff (and delete if admin).
+
+<img src="https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Frontend/Android/Screenshots/CaffShop_CaffDetails.jpg" width="20%" height="20%">
 
 ## Search caff screen
 The screen where the user can specify filters and start a search with that. This screen lists the search results if any, and the user can navigate to the Caff details page.
 
+<img src="https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Frontend/Android/Screenshots/CaffShop_Search.jpg" width="20%" height="20%">
+
 ## User profile screen
 The screen where the user's data is listed. The user can modify its own password here (or modify others password if admin). (If admin then able to delete the user too.)
 
+<img src="https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Frontend/Android/Screenshots/CaffShop_Profile.jpg" width="20%" height="20%">
+<img src="https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Frontend/Android/Screenshots/CaffShop_User.jpg" width="20%" height="20%">
+
 ## Users screen (if admin)
 The screen where the registered and not deleted users are listed. The admin can navigate to the user's profile from here.
+
+<img src="https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Frontend/Android/Screenshots/CaffShop_Users.jpg" width="20%" height="20%">
