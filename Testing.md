@@ -53,7 +53,14 @@ The tests cover all main functions of the application, and the most common error
 The CI pipeline launched the backend components using docker-compose, and executed the pytest tests inside the flask container. The coverage reports were copied to the CI machine, and handed to the Sonar scanner for evaluation. We reviewed our test coverage reports, and implemented additional test cases to improve coverage.
 
 # Frontend
+## Sonar result
+The sonar analysis found some security risks but after reviewing those we decided that those are not risks in our system so we marked them negligible.
+A notable risk was to only generate a secret key when the user is authenticated but that risk was mainly targeted for banking applications and would require the user to set an authentication lock for our app specifically.
 
-<TODO: Sonar results>
+## Unit test
+We created a positive and a negative unit test for all the defined API endpoints with the exception of Upload and Download. With these tests we can ensure that all the sent and the received messages are correct. We used a mocked server for the tests. At all we created 26 tests and all run successfully.
 
-<TODO: Unit tests>
+[Test results HTML file](https://github.com/nemkrisz11/Computer-Security-Homework-2021-SHAjt/blob/main/Documentation/Frontend/Android/Unit%20test%20results/Test%20Results%20-%20CaffShopApiTests.html)
+
+## Manual testing
+All other testing was done by using the application. It was successful too, we discovered a lot of bugs which would be hard to find without human resource.
