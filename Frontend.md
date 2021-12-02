@@ -24,7 +24,7 @@ We used dependency injection to support easier testing and extensibility.
 ### Publisher-Subscriber
 The UI data flow bases on this. The Views are the subscribers the ViewModels are the publishers. When new data arrives the ViewModel send a notification to all the subscribed Views then they get the new data form the ViewModels and updates the UI.
 
-#Technologies
+# Technologies
 ## Kotlin
 The app is written in Kotlin, the reason behind it that is programmer friendly language, it contains several simplifications over Java and it's coroutine library is helps to build a fluently working app without the difficulties of threading (and now the primary supported language for Android by the Google).
 
@@ -34,6 +34,24 @@ We used the Retrofit and the OkHttp open source networking libraries to build up
 ## Hilt
 We used Hilt for dependency injection. It's a built on Dagger and it's maintained by Google.
 
-<TODO: Some pictures of the GUI>
+# App
+## Login & register screen
+The first screen the user come across it the login/register screen. This is where a new user can register with a valid username and a password that meets the requirements, or login with a username-login pair.
 
-<TODO: ???>
+## Home screen
+The main screen of the app. This is where the user can browse between uploaded Caff files, upload Caff, navigate to Caff details screen, navigate to Caff search screen, navigate to User profile screen, navigate to Users screen (if admin) and log out.
+
+### Upload dialog
+This is where the user can select a Caff file, name it start the upload operation.
+
+## Caff details screen
+The screen where the user can see the details of a Caff file. This is where the user can see the the other users and own comments and can add new comment. (If admin can delete comment too.) The user can download the Caff (and delete if admin).
+
+## Search caff screen
+The screen where the user can specify filters and start a search with that. This screen lists the search results if any, and the user can navigate to the Caff details page.
+
+## User profile screen
+The screen where the user's data is listed. The user can modify its own password here (or modify others password if admin). (If admin then able to delete the user too.)
+
+## Users screen (if admin)
+The screen where the registered and not deleted users are listed. The admin can navigate to the user's profile from here.
