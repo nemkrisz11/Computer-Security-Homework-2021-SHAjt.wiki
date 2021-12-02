@@ -24,7 +24,15 @@ We used dependency injection to support easier testing and extensibility.
 ### Publisher-Subscriber
 The UI data flow bases on this. The Views are the subscribers the ViewModels are the publishers. When new data arrives the ViewModel send a notification to all the subscribed Views then they get the new data form the ViewModels and updates the UI.
 
-<TODO: How it works, tech background, technologies used>
+#Technologies
+## Kotlin
+The app is written in Kotlin, the reason behind it that is programmer friendly language, it contains several simplifications over Java and it's coroutine library is helps to build a fluently working app without the difficulties of threading (and now the primary supported language for Android by the Google).
+
+## Retrofit, OkHttp, Gson
+We used the Retrofit and the OkHttp open source networking libraries to build up the network layer. (These are must go libraries in Android development now days.) We used the Gson library for two way JSON transformation, main reason behind it that is that we worked with it previously and it is well maintained. For testing we used the OkHttp's mock webserver, because it's work well with other OkHttp libraries :).
+
+## Hilt
+We used Hilt for dependency injection. It's a built on Dagger and it's maintained by Google.
 
 <TODO: Some pictures of the GUI>
 
